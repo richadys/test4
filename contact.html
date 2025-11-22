@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact – Ride On </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<header class="topbar">
+    <h1>Contact & Help</h1>
+</header>
+
+<div class="container">
+    <h2>Need Help?</h2>
+    <p>
+        If you have questions about booking, advertising your bus,
+        or using the website, feel free to contact us anytime.
+    </p>
+
+    <h2>Contact Form</h2>
+
+    <form id="contactForm" class="login-box" style="margin-top: 10px;">
+        <input type="text" id="name" placeholder="Your name" required>
+        <input type="email" id="email" placeholder="Your email" required>
+        <textarea id="message" placeholder="Your message" rows="4" required></textarea>
+        <button type="submit">Send Message</button>
+        <p id="msg" style="color:green;font-weight:bold;margin-top:10px;"></p>
+    </form>
+
+    <h2>Other Support</h2>
+    <ul>
+        <li><strong>Email:</strong> jasonowusu8541@gmail.com</li>
+        <li><strong>WhatsApp:</strong> 0544989627</li>
+        <li><strong>Working Hours:</strong> 8:00 AM – 10:00 PM daily</li>
+    </ul>
+</div>
+
+<script>
+function goBack() {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "index.html";
+    }
+}
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("msg").innerText = "Message sent successfully!";
+    setTimeout(() => document.getElementById("msg").innerText = "", 4000);
+    e.target.reset();
+});
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About – Ride On </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+
+<body>
+
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<header class="topbar">
+    <h1>About Ride On</h1>
+</header>
+
+<div class="container">
+    <h2>What is Ride On?</h2>
+    <p>
+        Ride On is a simple and fast platform that helps passengers
+        easily find available buses, check routes, compare prices, and
+        send booking requests instantly.
+    </p>
+
+    <h2>How It Works</h2>
+    <ul>
+        <li><strong>1. Create an account:</strong> Sign in as Passenger or Bus Owner.</li>
+        <li><strong>2. Search buses:</strong> Filter by location, destination, price, or bus name.</li>
+        <li><strong>3. Book a bus:</strong> Click the "Book Now" button on any available bus.</li>
+        <li><strong>4. Track bookings:</strong> Go to <em>My Bookings</em> to see pending or approved bookings.</li>
+        <li><strong>5. For bus owners:</strong> Advertise your bus for passengers to discover.</li>
+    </ul>
+
+    <h2>Why To Use Ride On </h2>
+    <ul>
+        <li>✔ Quick and secure bookings</li>
+        <li>✔ Saves time and transportation stress</li>
+        <li>✔ Great for daily commuters and travelers</li>
+        <li>✔ Helps bus owners get more passengers</li>
+    </ul>
+
+    <h2>Who Can Use This Platform?</h2>
+    <p>Anyone! Passengers, students, workers, tourists, and transport operators.</p>
+</div>
+
+
+
+
+    <!-- Video Tutorial Section -->
+    <section class="content-section video-tutorial">
+        <h2>📹 Video Tutorial</h2>
+        <p>Watch this quick guide to get started with Bus Finder:</p>
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Bus App Tutorial" allowfullscreen></iframe>
+        </div>
+    </section>
+</div>
+
+
+<script>
+function goBack() {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+</body>
+</html>

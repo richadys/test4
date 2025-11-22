@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promotions & Deals</title>
+    <link rel="stylesheet" href="contact.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+    <div class="brand">
+        <h1>Bus Finder</h1>
+        <span class="sub">Promotions & Deals</span>
+    </div>
+    <span class="hamburger" onclick="toggleMenu()">☰</span>
+    <div class="topbar-buttons">
+        <button onclick="window.location.href='home.html'">Home</button>
+        <button onclick="window.location.href='owners.html'">Dashboard</button>
+        <button onclick="window.location.href='about.html'">About</button>
+        <button onclick="window.location.href='contact.html'">Contact</button>
+        <button onclick="window.location.href='faq.html'">FAQ</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<a href="home.html" class="back-btn">← Back</a>
+
+<div class="container">
+    <div class="page-header">
+        <h1>🎉 Promotions & Deals</h1>
+    </div>
+
+    <section class="content-section">
+        <p>Check out the latest deals and discounts from your favorite bus operators! Grab these offers while they last.</p>
+
+        <div class="bus-list" id="promotions-list">
+            <!-- Promotions will be dynamically loaded here -->
+        </div>
+    </section>
+</div>
+
+<script>
+// Load promotions dynamically (sample)
+document.addEventListener('DOMContentLoaded', () => {
+    const promotionsList = document.getElementById('promotions-list');
+
+    // Example promotions
+    const promotions = [
+        { name: "VIP Express", route: "Accra → Kumasi", price: "100 GHC", discount: "Save 20 GHC!", owner: "Kofi Transport" },
+        { name: "City Connect", route: "Accra → Cape Coast", price: "70 GHC", discount: "10% off today!", owner: "Ama Ventures" },
+        { name: "STC Deluxe", route: "Kumasi → Takoradi", price: "120 GHC", discount: "Save 15 GHC on first booking", owner: "STC Transport" }
+    ];
+
+    promotions.forEach(promo => {
+        const card = document.createElement('div');
+        card.classList.add('bus-card');
+
+        card.innerHTML = `
+            <h2>${promo.name}</h2>
+            <p><strong>Route:</strong> ${promo.route}</p>
+            <p><strong>Price:</strong> ${promo.price}</p>
+            <p><strong>Offer:</strong> ${promo.discount}</p>
+            <p><strong>Owner:</strong> ${promo.owner}</p>
+            <button class="book-btn" onclick="book('${promo.name}')">Book Now</button>
+        `;
+
+        promotionsList.appendChild(card);
+    });
+});
+</script>
+
+</body>
+</html>

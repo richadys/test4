@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Owner Dashboard</title>
+    <link rel="stylesheet" href="contact.css"> <!-- Reuse main CSS -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+    <div class="brand">
+        <h1>Bus Finder - Owner</h1>
+        <span class="sub">Manage your buses</span>
+    </div>
+    <span class="hamburger" onclick="toggleMenu()">☰</span>
+    <div class="topbar-buttons">
+        <button onclick="window.location.href='home.html'">Home</button>
+        <button onclick="window.location.href='about.html'">About</button>
+        <button onclick="window.location.href='contact.html'">Contact</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Owner Dashboard</h1>
+    </div>
+
+    <!-- Owner Notifications -->
+    <section class="content-section">
+        <h2>🔔 Notifications</h2>
+        <div id="owner-notifications">
+            <p>No new bookings.</p>
+        </div>
+    </section>
+
+    <!-- Add / Manage Buses -->
+    <section class="content-section">
+        <h2>🚌 Your Buses</h2>
+        <div id="owner-bus-list" class="bus-list">
+            <!-- Buses you own will be dynamically loaded here -->
+        </div>
+
+        <button class="btn full" onclick="window.location.href='add-bus.html'">➕ Add New Bus</button>
+    </section>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    showOwnerNotifications();
+
+    // Load owner buses
+    const ownerName = localStorage.getItem("userName") || "";
+    const ownerBusList = document.getElementById('owner-bus-list');
+    const allBuses = JSON.parse(localStorage.getItem("buses")) || [];
+
+    const myBuses = allBuses.filter(bus => bus.owner === ownerName);
+    ownerBusList.innerHTML = '';
+
+    if(myBuses.length === 0){
+        ownerBusList.innerHTML = '<p>You have not added any buses yet.</p>';
+    } else {
+        myBuses.forEach(bus => {
+            const card = document.createElement('div');
+            card.classList.add('bus-card');
+            card.innerHTML = `
+                <h2>${bus.name}</h2>
+                <p><strong>Route:</strong> ${bus.route}</p>
+                <p><strong>Price:</strong> ${bus.price} ${bus.currency || ''}</p>
+                <p><strong>Contact:</strong> ${bus.contact || 'Not provided'}</p>
+            `;
+            ownerBusList.appendChild(card);
+        });
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearby Buses</title>
+<link rel="stylesheet" href="contact.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<a href="home.html" class="back-btn">← Back</a>
+
+<header class="page-header">
+    <h1>📍 Nearby Buses</h1>
+</header>
+
+<div class="container">
+    <section class="content-section" id="nearby-list">
+        <p>Loading nearby buses...</p>
+    </section>
+</div>
+
+<script>
+function getNearbyBuses() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+            const { latitude, longitude } = position.coords;
+            const list = document.getElementById('nearby-list');
+            list.innerHTML = `<p>Your location: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}</p>`;
+            // Here you could filter buses in localStorage by proximity
+            const buses = JSON.parse(localStorage.getItem('buses')) || [];
+            buses.forEach(bus => {
+                const div = document.createElement('div');
+                div.className = 'content-section';
+                div.innerHTML = `<strong>${bus.name}</strong> - Route: ${bus.route} - Contact: ${bus.contact}`;
+                list.appendChild(div);
+            });
+        });
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+}
+document.addEventListener('DOMContentLoaded', getNearbyBuses);
+</script>
+
+</body>
+</html>

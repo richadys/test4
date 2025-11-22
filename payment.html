@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment</title>
+<link rel="stylesheet" href="contact.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<a href="home.html" class="back-btn">← Back</a>
+
+<header class="page-header">
+    <h1>💳 Payment</h1>
+</header>
+
+<div class="container">
+    <section class="content-section">
+        <form id="payment-form">
+            <label for="bus-name">Bus Name</label>
+            <input type="text" id="bus-name" placeholder="Enter bus name" required>
+
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" placeholder="Enter amount" required>
+
+            <label for="method">Payment Method</label>
+            <select id="method">
+                <option value="mobile-money">Mobile Money</option>
+                <option value="card">Card</option>
+            </select>
+
+            <button type="submit">Pay Now</button>
+        </form>
+    </section>
+</div>
+
+<script>
+document.getElementById('payment-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const bus = document.getElementById('bus-name').value;
+    const amount = document.getElementById('amount').value;
+    const method = document.getElementById('method').value;
+
+    alert(`Payment of ${amount} via ${method} for ${bus} successful!`);
+    this.reset();
+});
+</script>
+
+</body>
+</html>

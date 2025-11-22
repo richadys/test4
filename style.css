@@ -1,0 +1,330 @@
+/* =========================
+   Global Reset & Root
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+:root {
+    --primary: #007bff;
+    --primary-hover: #0069d9;
+    --background: #eef2ff;
+    --text: #0b1a2b;
+    --card-bg: #fff;
+    --border: #bbb;
+
+    /* Dark Mode */
+    --background-dark: #181818;
+    --card-bg-dark: #222;
+    --text-dark: #eee;
+    --border-dark: #444;
+}
+
+html, body {
+    height: 100%;
+    background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =========================
+   Dark Mode
+========================= */
+body.dark {
+    background: var(--background-dark);
+    color: var(--text-dark);
+}
+
+body.dark .content-section {
+    background: var(--card-bg-dark);
+    border: 1px solid var(--border-dark);
+}
+
+body.dark input,
+body.dark textarea {
+    background: #1a1a1a;
+    color: white;
+    border: 1px solid var(--border-dark);
+}
+
+body.dark .page-header {
+    background: #202020;
+    border-bottom: 1px solid #333;
+}
+
+body.dark button {
+    background: #1f5dcc;
+}
+
+body.dark .back-btn {
+    background: #ffb84d;
+}
+
+/* =========================
+   Splash Screen
+========================= */
+.splash-screen {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0059ff, #2b9bff);
+    color: white;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.logo-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: scaleUp 2s ease-in-out;
+}
+
+.logo-img {
+    width: 180px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.05); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* =========================
+   Login Box
+========================= */
+.login-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#0059ff 0%, #2b9bff 100%);
+    padding: 24px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 360px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(16,36,55,0.06);
+}
+
+.login-box input,
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.login-box button {
+    background: #0059ff;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+/* =========================
+   Top Bar
+========================= */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg,#0059ff,#2b9bff);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand h1 { font-size: 20px; }
+.brand .sub { font-size: 12px; opacity: .9; }
+
+/* =========================
+   Bus List & Cards
+========================= */
+.container { padding: 18px; max-width: 1100px; margin: 0 auto; }
+.controls { display: flex; gap: 12px; margin-bottom: 12px; }
+.controls input, .controls select {
+    flex:1; padding:10px 12px; border-radius:8px; border:1px solid #d7e2f7;
+}
+
+.bus-list {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.bus-card {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(16,36,55,0.06);
+    transition: .12s ease;
+}
+
+.bus-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(16,36,55,0.10);
+}
+
+/* =========================
+   Buttons
+========================= */
+button, .btn {
+    padding:10px 14px;
+    border-radius:8px;
+    background:#0059ff;
+    color:white;
+    cursor:pointer;
+    border:0;
+    font-weight:600;
+}
+
+/* =========================
+   Modals
+========================= */
+.modal-hidden {
+    display:none;
+    position: fixed;
+    inset:0;
+    justify-content:center;
+    align-items:center;
+    background: rgba(0,0,0,0.45);
+}
+
+.modal-panel {
+    width: 92%;
+    max-width: 420px;
+    background:white;
+    padding:16px;
+    border-radius:12px;
+    box-shadow: 0 18px 40px rgba(10,24,40,0.2);
+}
+
+/* =========================
+   Page Header (About / Contact)
+========================= */
+.page-header {
+    text-align: center;
+    padding: 80px 20px 30px;
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: #007bff;
+}
+
+/* =========================
+   Content Section
+========================= */
+.content-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    animation: fadeSlideUp 0.6s ease;
+}
+
+/* =========================
+   About Page
+========================= */
+.about-text p {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+/* =========================
+   Contact Page
+========================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label { font-weight: bold; }
+
+input, textarea {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary);
+    background: white;
+    outline: none;
+}
+
+.success-popup {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #28a745;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .4s;
+    z-index: 2000;
+}
+.success-popup.show { top: 20px; }
+
+/* =========================
+   Back Button
+========================= */
+.back-btn {
+    display: inline-block;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background: #ffc107;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 1000;
+    transition: .2s;
+}
+
+.back-btn:hover { background: #e0a800; }
+
+/* =========================
+   Animations
+========================= */
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   Mobile
+========================= */
+@media (max-width: 768px) {
+    .page-header h1 { font-size: 22px; }
+    .content-section { margin: 12px; padding: 16px; }
+    input, textarea { font-size: 15px; padding: 10px; }
+    button { font-size: 15px; }
+}
